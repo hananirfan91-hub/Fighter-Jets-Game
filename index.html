@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✈️Fighting Jets | Developed by Hanan Irfan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Use this in your manifest and as favicon -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #0a2e5c, #000);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        /* Dashboard */
+        .dashboard-screen {
+            width: 100%;
+            height: calc(100vh - 20px);
+            background: rgba(0, 20, 40, 0.95);
+            border-radius: 15px;
+            border: 2px solid #00a2ff;
+            box-shadow: 0 0 20px rgba(0, 100, 255, 0.5);
+            overflow-y: auto;
+            margin-top: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(to right, #001122, #003366);
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 2px solid #00a2ff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .game-title {
+            font-size: 28px;
+            text-shadow: 0 0 10px #00a2ff;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .game-title span {
+            color: #00a2ff;
+        }
+
+        .author-credit {
+            font-size: 14px;
+            color: #88aaff;
+            margin-bottom: 5px;
+        }
+
+        .author-credit a {
+            color: #ff00aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            padding: 20px 15px;
+            gap: 15px;
+            min-height: calc(100% - 120px);
+        }
+
+        .dashboard-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dashboard-main {
+            background: rgba(0, 30, 60, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #00a2ff;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to bottom, #00a2ff, #0055aa);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0, 100, 255, 0.3);
+        }
+
+        .nav-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 100, 255, 0.3);
+        }
+
+        .play-btn {
+            background: linear-gradient(to bottom, #00ff88, #00aa55);
+            font-size: 20px;
+        }
+
+        .levels-btn {
+            background: linear-gradient(to bottom, #ff0055, #aa0033);
+        }
+
+        .store-btn {
+            background: linear-gradient(to bottom, #ffaa00, #aa5500);
+        }
+
+        .settings-btn {
+            background: linear-gradient(to bottom, #aa00ff, #5500aa);
+        }
+
+        .back-btn {
+            background: linear-gradient(to bottom, #666666, #333333);
+            margin-top: 10px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #00a2ff;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #00a2ff;
+            padding-bottom: 8px;
+        }
+
+        .game-info {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #aaddff;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: rgba(0, 50, 100, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #00a2ff;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff88;
+            margin-top: 5px;
+        }
+
+        .currency-display {
+            background: linear-gradient(to right, #ffaa00, #ffcc00);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 2px solid #ff8800;
+        }
+
+        /* Game Container */
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 20px);
+            background: #111;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 100, 255, 0.3);
+            overflow: hidden;
+            margin: 10px auto;
+            display: none;
+        }
+
+        #game-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        /* Game UI */
+        .game-ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .game-ui > div {
+            pointer-events: auto;
+        }
+
+        .score-container, .health-container, .level-container, .currency-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #00a2ff;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 0 0 3px #00a2ff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .currency-container {
+            border-color: #ffaa00;
+            color: #ffaa00;
+            text-shadow: 0 0 3px #ffaa00;
+        }
+
+        .level-container {
+            border-color: #ffaa00;
+            text-shadow: 0 0 3px #ffaa00;
+        }
+
+        .health-bar {
+            width: 60px;
+            height: 8px;
+            background: rgba(255, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .health-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ff0000, #00ff00);
+            width: 100%;
+            transition: width 0.3s;
+        }
+
+        /* Touch Controls */
+        .touch-controls-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        .touch-controls-overlay > div {
+            pointer-events: auto;
+        }
+
+        .touch-movement-area {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            touch-action: none;
+        }
+
+        .touch-joystick-base {
+            width: 100px;
+            height: 100px;
+            background: rgba(0, 100, 255, 0.3);
+            border-radius: 50%;
+            border: 2px solid rgba(0, 162, 255, 0.5);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .touch-joystick-handle {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 162, 255, 0.8);
+            border-radius: 50%;
+            border: 2px solid #00a2ff;
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            transition: transform 0.1s;
+        }
+
+        .touch-action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .touch-shoot-btn {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 0, 0, 0.8);
+            border-radius: 50%;
+            border: 2px solid #ff0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+        }
+
+        .touch-shoot-btn:active {
+            transform: scale(0.9);
+            box-shadow: 0 2px 6px rgba(255, 0, 0, 0.4);
+        }
+
+        .touch-weapon-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 170, 0, 0.8);
+            border-radius: 50%;
+            border: 2px solid #ffaa00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .touch-weapon-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Game Overlays */
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .overlay-content {
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            background: rgba(0, 30, 60, 0.95);
+            border-radius: 15px;
+            border: 2px solid #00a2ff;
+            box-shadow: 0 0 30px rgba(0, 100, 255, 0.6);
+        }
+
+        .overlay-content h2 {
+            font-size: 28px;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        .overlay-content h3 {
+            font-size: 22px;
+            color: #00a2ff;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #00a2ff, #0055aa);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 250px;
+            box-shadow: 0 4px 8px rgba(0, 100, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 100, 255, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 10px;
+            text-align: center;
+            color: #88aaff;
+            font-size: 12px;
+            padding: 8px;
+            width: 100%;
+        }
+
+        /* Modal Screens */
+        .modal-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            background: rgba(0, 30, 60, 0.95);
+            border-radius: 15px;
+            border: 2px solid #00a2ff;
+            box-shadow: 0 0 30px rgba(0, 100, 255, 0.6);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #00a2ff;
+            margin: 0;
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .close-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Store Items */
+        .store-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .jet-item {
+            background: rgba(0, 50, 100, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #00a2ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .jet-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 162, 255, 0.4);
+        }
+
+        .jet-item.equipped {
+            border-color: #00ff88;
+            background: rgba(0, 100, 50, 0.5);
+        }
+
+        .jet-item.locked {
+            border-color: #ff0000;
+            background: rgba(100, 0, 0, 0.5);
+            opacity: 0.7;
+        }
+
+        .jet-price {
+            color: #ffaa00;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .jet-stats {
+            font-size: 12px;
+            color: #88aaff;
+            margin-top: 5px;
+        }
+
+        /* Level Select */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .level-item {
+            background: rgba(0, 50, 100, 0.5);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            border: 2px solid #00a2ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .level-item:hover {
+            transform: scale(1.05);
+        }
+
+        .level-item.unlocked {
+            background: rgba(0, 100, 200, 0.5);
+            border-color: #00ff88;
+        }
+
+        .level-item.locked {
+            border-color: #ff0000;
+            background: rgba(100, 0, 0, 0.5);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .level-item.current {
+            border-color: #ffaa00;
+            background: rgba(255, 170, 0, 0.2);
+        }
+
+        .level-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .level-reward {
+            font-size: 12px;
+            color: #ffaa00;
+            margin-top: 5px;
+        }
+
+        /* Settings */
+        .settings-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 50, 100, 0.5);
+            border-radius: 8px;
+            border: 1px solid #00a2ff;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: #555;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #00a2ff;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        .volume-slider {
+            width: 150px;
+            height: 8px;
+            background: #555;
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #00a2ff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Mobile specific */
+        @media (max-width: 767px) {
+            .game-title {
+                font-size: 24px;
+            }
+            
+            .nav-btn {
+                padding: 14px 16px;
+                font-size: 16px;
+            }
+            
+            .touch-controls-overlay {
+                display: flex;
+            }
+            
+            .store-items {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .levels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main-container">
+        <!-- Dashboard Screen -->
+        <div class="dashboard-screen" id="dashboard-screen">
+            <div class="dashboard-header">
+                <h1 class="game-title">Fighting <span>Jets</span></h1>
+                <p class="author-credit">Created by <a href="https://hananirfan.lovable.app" target="_blank">Hanan Irfan</a></p>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="dashboard-nav">
+                    <button class="nav-btn play-btn" id="play-btn">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Start Game</span>
+                    </button>
+                    <button class="nav-btn levels-btn" id="levels-btn">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Level Select</span>
+                    </button>
+                    <button class="nav-btn store-btn" id="store-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Jet Store</span>
+                    </button>
+                    <button class="nav-btn settings-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+                
+                <div class="dashboard-main">
+                    <div class="currency-display">
+                        <i class="fas fa-coins"></i>
+                        <span>Credits: <span id="currency-value">1000</span></span>
+                    </div>
+                    
+                    <h2 class="section-title">How to Play</h2>
+                    <div class="game-info">
+                        <p><strong>Mobile Controls:</strong> Use touch joystick to move, buttons to shoot and switch weapons.</p>
+                        <p><strong>Desktop:</strong> Use arrow keys to move, SPACE to shoot, W to switch weapons.</p>
+                        <p>Destroy enemy jets to earn points and credits! Complete levels to unlock new jets.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div>Total Levels</div>
+                            <div class="stat-value">30</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>Current Level</div>
+                            <div class="stat-value" id="current-level-value">1</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>High Score</div>
+                            <div class="stat-value" id="high-score-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>Enemies Destroyed</div>
+                            <div class="stat-value" id="enemies-destroyed-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div>Current Jet</div>
+                            <div class="stat-value" id="current-jet-value">Basic Jet</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>Jets Owned</div>
+                            <div class="stat-value" id="jets-owned-value">1/8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+        
+        <!-- Game Container -->
+        <div class="game-container" id="game-container">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Game UI -->
+            <div class="game-ui">
+                <div class="score-container">
+                    <i class="fas fa-star"></i>
+                    <span>Score: <span id="score-value">0</span></span>
+                </div>
+                
+                <div class="currency-container">
+                    <i class="fas fa-coins"></i>
+                    <span>Credits: <span id="game-currency-value">1000</span></span>
+                </div>
+                
+                <div class="health-container">
+                    <i class="fas fa-heart"></i>
+                    <span>Health: </span>
+                    <div class="health-bar">
+                        <div class="health-fill" id="health-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="level-container">
+                    <i class="fas fa-flag"></i>
+                    <span>Level: <span id="level-value">1</span>/30</span>
+                </div>
+            </div>
+            
+            <!-- Touch Controls -->
+            <div class="touch-controls-overlay">
+                <div class="touch-movement-area" id="touch-movement-area">
+                    <div class="touch-joystick-base"></div>
+                    <div class="touch-joystick-handle" id="touch-joystick-handle"></div>
+                </div>
+                
+                <div class="touch-action-buttons">
+                    <div class="touch-weapon-btn" id="touch-weapon-btn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="touch-shoot-btn" id="touch-shoot-btn">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Overlays -->
+            <div id="start-screen" class="game-overlay">
+                <div class="overlay-content">
+                    <h2>READY FOR MISSION</h2>
+                    <h3>Level <span id="start-level">1</span></h3>
+                    <p>Selected Jet: <span id="selected-jet-name">Basic Jet</span></p>
+                    <p><strong>Controls:</strong></p>
+                    <p>• Touch and drag in left area to move (Mobile)</p>
+                    <p>• Use arrow keys to move (Desktop)</p>
+                    <p>• Tap right buttons to shoot/switch weapons</p>
+                    <p>• Destroy all enemies to complete level!</p>
+                    <button id="start-game-btn" class="btn">
+                        <i class="fas fa-play"></i> START MISSION
+                    </button>
+                    <button id="back-to-dashboard-btn" class="btn back-btn">
+                        <i class="fas fa-arrow-left"></i> BACK TO DASHBOARD
+                    </button>
+                </div>
+            </div>
+            
+            <div id="pause-screen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2>MISSION PAUSED</h2>
+                    <p>Level <span id="pause-level">1</span> of 30</p>
+                    <p>Score: <span id="pause-score">0</span></p>
+                    <button id="resume-btn" class="btn">
+                        <i class="fas fa-play"></i> RESUME
+                    </button>
+                    <button id="quit-btn" class="btn" style="background: linear-gradient(to bottom, #ff3300, #aa0000); margin-top: 10px;">
+                        <i class="fas fa-home"></i> QUIT TO DASHBOARD
+                    </button>
+                </div>
+            </div>
+            
+            <div id="game-over-screen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2>MISSION FAILED</h2>
+                    <h3>Your jet has been destroyed</h3>
+                    <p>Level Reached: <span id="final-level">1</span> of 30</p>
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <button id="retry-btn" class="btn">
+                        <i class="fas fa-redo"></i> RETRY LEVEL
+                    </button>
+                    <button id="dashboard-btn" class="btn" style="background: linear-gradient(to bottom, #555555, #222222); margin-top: 10px;">
+                        <i class="fas fa-home"></i> BACK TO DASHBOARD
+                    </button>
+                </div>
+            </div>
+            
+            <div id="level-complete-screen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2 style="color: #00ff00;">LEVEL COMPLETE!</h2>
+                    <h3>You earned <span id="credits-earned">100</span> credits!</h3>
+                    <p>Enemies Destroyed: <span id="level-enemies">0</span></p>
+                    <p>Level Score: <span id="level-score">0</span></p>
+                    <p>Total Credits: <span id="total-credits">1000</span></p>
+                    <button id="next-level-btn" class="btn">
+                        <i class="fas fa-arrow-right"></i> NEXT LEVEL
+                    </button>
+                    <button id="complete-dashboard-btn" class="btn" style="background: linear-gradient(to bottom, #555555, #222222); margin-top: 10px;">
+                        <i class="fas fa-home"></i> BACK TO DASHBOARD
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Screens -->
+        <div id="store-screen" class="modal-screen hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="section-title">Jet Store</h2>
+                    <button class="close-modal-btn" id="close-store-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p>Buy new jets with your credits!</p>
+                <div class="currency-display" style="margin: 15px 0;">
+                    <i class="fas fa-coins"></i>
+                    <span>Your Credits: <span id="store-currency">1000</span></span>
+                </div>
+                <div class="store-items" id="store-items">
+                    <!-- Jet items will be generated here -->
+                </div>
+                <button class="btn back-btn" style="margin-top: 20px;">
+                    <i class="fas fa-arrow-left"></i> BACK TO DASHBOARD
+                </button>
+            </div>
+        </div>
+        
+        <div id="levels-screen" class="modal-screen hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="section-title">Level Select</h2>
+                    <button class="close-modal-btn" id="close-levels-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p>Select a level to play. Complete levels to unlock new ones!</p>
+                <div class="levels-grid" id="levels-grid">
+                    <!-- Level items will be generated here -->
+                </div>
+                <button class="btn back-btn" style="margin-top: 20px;">
+                    <i class="fas fa-arrow-left"></i> BACK TO DASHBOARD
+                </button>
+            </div>
+        </div>
+        
+        <div id="settings-screen" class="modal-screen hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="section-title">Settings</h2>
+                    <button class="close-modal-btn" id="close-settings-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <span>Sound Effects</span>
+                        <div class="toggle-switch" id="sfx-toggle"></div>
+                    </div>
+                    <div class="setting-item">
+                        <span>Background Music</span>
+                        <div class="toggle-switch" id="music-toggle"></div>
+                    </div>
+                    <div class="setting-item">
+                        <span>Vibration</span>
+                        <div class="toggle-switch" id="vibration-toggle"></div>
+                    </div>
+                    <div class="setting-item">
+                        <span>Volume</span>
+                        <input type="range" min="0" max="100" value="70" class="volume-slider" id="volume-slider">
+                    </div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn" id="save-settings-btn" style="max-width: 200px;">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+                <div style="margin-top: 15px; text-align: center;">
+                    <button class="btn" id="reset-game-btn" style="background: linear-gradient(to bottom, #ff3300, #aa0000); max-width: 200px;">
+                        <i class="fas fa-trash"></i> Reset Game Data
+                    </button>
+                </div>
+                <button class="btn back-btn" style="margin-top: 20px;">
+                    <i class="fas fa-arrow-left"></i> BACK TO DASHBOARD
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Fighting Jets | Created by <a href="https://hananirfan.lovable.app" target="_blank">Hanan Irfan</a></p>
+        </div>
+    </div>
+
+    <script>
+        // =================== GAME STATE ===================
+        const gameState = {
+            currentScreen: 'dashboard',
+            currentLevel: 1,
+            highestLevel: 1,
+            highScore: 0,
+            totalEnemiesDestroyed: 0,
+            currency: 1000,
+            currentJet: 'basic',
+            ownedJets: ['basic'],
+            unlockedLevels: [1],
+            settings: {
+                sfx: true,
+                music: true,
+                vibration: true,
+                volume: 70
+            }
+        };
+
+        // Jet definitions
+        const jets = {
+            'basic': {
+                name: 'Basic Jet',
+                price: 0,
+                speed: 6,
+                health: 100,
+                damage: 1,
+                color: '#00a2ff',
+                description: 'Standard military jet'
+            },
+            'fighter': {
+                name: 'Fighter Jet',
+                price: 500,
+                speed: 7,
+                health: 120,
+                damage: 1.2,
+                color: '#ffaa00',
+                description: 'Advanced combat aircraft'
+            },
+            'stealth': {
+                name: 'Stealth Jet',
+                price: 1000,
+                speed: 8,
+                health: 100,
+                damage: 1.5,
+                color: '#888888',
+                description: 'Low visibility fighter'
+            },
+            'assault': {
+                name: 'Assault Jet',
+                price: 2000,
+                speed: 5,
+                health: 200,
+                damage: 2.0,
+                color: '#ff3333',
+                description: 'Heavy armored attacker'
+            },
+            'interceptor': {
+                name: 'Interceptor',
+                price: 3000,
+                speed: 9,
+                health: 90,
+                damage: 1.8,
+                color: '#00ff88',
+                description: 'High-speed interceptor'
+            },
+            'bomber': {
+                name: 'Bomber Jet',
+                price: 4000,
+                speed: 4,
+                health: 300,
+                damage: 2.5,
+                color: '#aa00ff',
+                description: 'Heavy bomber aircraft'
+            },
+            'ace': {
+                name: 'Ace Fighter',
+                price: 5000,
+                speed: 7,
+                health: 150,
+                damage: 3.0,
+                color: '#ffff00',
+                description: 'Elite ace pilot jet'
+            },
+            'phantom': {
+                name: 'Phantom X',
+                price: 10000,
+                speed: 10,
+                health: 180,
+                damage: 4.0,
+                color: '#00ffff',
+                description: 'Ultimate fighter jet'
+            }
+        };
+
+        // Level rewards
+        const levelRewards = [
+            100, 150, 200, 250, 300, 400, 500, 600, 700, 800,
+            900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800,
+            1900, 2000, 2100, 2200, 2300, 3000, 3500, 4000, 4500, 5000
+        ];
+
+        // Level definitions
+        const levelDefinitions = [
+            { name: "Training Mission", enemiesToClear: 5, spawnRate: 1500, enemySpeed: 1.5 },
+            { name: "Basic Training", enemiesToClear: 8, spawnRate: 1400, enemySpeed: 1.7 },
+            { name: "First Engagement", enemiesToClear: 10, spawnRate: 1300, enemySpeed: 1.9 },
+            { name: "Skirmish", enemiesToClear: 12, spawnRate: 1200, enemySpeed: 2.1 },
+            { name: "Combat Ready", enemiesToClear: 15, spawnRate: 1100, enemySpeed: 2.3 },
+            { name: "Reinforcements", enemiesToClear: 18, spawnRate: 1000, enemySpeed: 2.5 },
+            { name: "Enemy Patrol", enemiesToClear: 20, spawnRate: 950, enemySpeed: 2.7 },
+            { name: "Air Superiority", enemiesToClear: 22, spawnRate: 900, enemySpeed: 2.9 },
+            { name: "Dogfight", enemiesToClear: 25, spawnRate: 850, enemySpeed: 3.1 },
+            { name: "Tactical Strike", enemiesToClear: 28, spawnRate: 800, enemySpeed: 3.3 },
+            { name: "Advanced Threats", enemiesToClear: 30, spawnRate: 750, enemySpeed: 3.5 },
+            { name: "Interceptor Squadron", enemiesToClear: 32, spawnRate: 700, enemySpeed: 3.7 },
+            { name: "Heavy Resistance", enemiesToClear: 35, spawnRate: 650, enemySpeed: 3.9 },
+            { name: "Aerial Assault", enemiesToClear: 38, spawnRate: 600, enemySpeed: 4.1 },
+            { name: "No-Fly Zone", enemiesToClear: 40, spawnRate: 550, enemySpeed: 4.3 },
+            { name: "Elite Squadron", enemiesToClear: 35, spawnRate: 500, enemySpeed: 4.5 },
+            { name: "Ace Pilots", enemiesToClear: 30, spawnRate: 450, enemySpeed: 4.7 },
+            { name: "Stealth Fighters", enemiesToClear: 28, spawnRate: 400, enemySpeed: 4.9 },
+            { name: "Night Mission", enemiesToClear: 25, spawnRate: 350, enemySpeed: 5.1 },
+            { name: "Stormy Skies", enemiesToClear: 22, spawnRate: 300, enemySpeed: 5.3 },
+            { name: "Final Defense Line", enemiesToClear: 20, spawnRate: 280, enemySpeed: 5.5 },
+            { name: "Last Stand", enemiesToClear: 18, spawnRate: 260, enemySpeed: 5.7 },
+            { name: "Point of No Return", enemiesToClear: 15, spawnRate: 240, enemySpeed: 5.9 },
+            { name: "The Gauntlet", enemiesToClear: 12, spawnRate: 220, enemySpeed: 6.1 },
+            { name: "Final Approach", enemiesToClear: 10, spawnRate: 200, enemySpeed: 6.3 },
+            { name: "BOSS: Mega Jet", enemiesToClear: 1, spawnRate: 1000, enemySpeed: 2.0, boss: true },
+            { name: "BOSS: Twin Commanders", enemiesToClear: 2, spawnRate: 800, enemySpeed: 2.5, boss: true },
+            { name: "BOSS: Stealth Wing", enemiesToClear: 1, spawnRate: 1200, enemySpeed: 3.0, boss: true },
+            { name: "BOSS: Armada Leader", enemiesToClear: 1, spawnRate: 600, enemySpeed: 2.8, boss: true },
+            { name: "FINAL BOSS: Sky Dominator", enemiesToClear: 1, spawnRate: 400, enemySpeed: 3.5, boss: true }
+        ];
+
+        // Save/load game state
+        function saveGameState() {
+            try {
+                localStorage.setItem('fightingJetsGameState', JSON.stringify(gameState));
+            } catch (e) {
+                console.log("Could not save game state:", e);
+            }
+        }
+
+        function loadGameState() {
+            try {
+                const saved = localStorage.getItem('fightingJetsGameState');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    Object.assign(gameState, parsed);
+                }
+            } catch (e) {
+                console.log("Could not load game state:", e);
+            }
+            
+            updateUI();
+            updateSettingsUI();
+            generateStoreItems();
+            generateLevelItems();
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('currency-value').textContent = gameState.currency;
+            document.getElementById('game-currency-value').textContent = gameState.currency;
+            document.getElementById('current-level-value').textContent = gameState.currentLevel;
+            document.getElementById('high-score-value').textContent = gameState.highScore;
+            document.getElementById('enemies-destroyed-value').textContent = gameState.totalEnemiesDestroyed;
+            document.getElementById('current-jet-value').textContent = jets[gameState.currentJet].name;
+            document.getElementById('jets-owned-value').textContent = `${gameState.ownedJets.length}/${Object.keys(jets).length}`;
+        }
+
+        // Update settings UI
+        function updateSettingsUI() {
+            document.getElementById('sfx-toggle').classList.toggle('active', gameState.settings.sfx);
+            document.getElementById('music-toggle').classList.toggle('active', gameState.settings.music);
+            document.getElementById('vibration-toggle').classList.toggle('active', gameState.settings.vibration);
+            document.getElementById('volume-slider').value = gameState.settings.volume;
+        }
+
+        // Generate store items
+        function generateStoreItems() {
+            const storeItems = document.getElementById('store-items');
+            storeItems.innerHTML = '';
+            
+            document.getElementById('store-currency').textContent = gameState.currency;
+            
+            Object.entries(jets).forEach(([id, jet]) => {
+                const isOwned = gameState.ownedJets.includes(id);
+                const isEquipped = gameState.currentJet === id;
+                
+                const jetItem = document.createElement('div');
+                jetItem.className = `jet-item ${isEquipped ? 'equipped' : ''} ${!isOwned ? 'locked' : ''}`;
+                
+                jetItem.innerHTML = `
+                    <h3>${jet.name}</h3>
+                    <div class="jet-stats">
+                        <div>Speed: ${jet.speed}</div>
+                        <div>Health: ${jet.health}</div>
+                        <div>Damage: ${jet.damage}x</div>
+                    </div>
+                    ${!isOwned ? 
+                        `<div class="jet-price">${jet.price} Credits</div>
+                         <button class="btn" style="margin-top: 10px; padding: 5px 10px; font-size: 12px;" 
+                                 onclick="buyJet('${id}')" 
+                                 ${gameState.currency < jet.price ? 'disabled style="opacity: 0.5;"' : ''}>
+                             <i class="fas fa-shopping-cart"></i> Buy
+                         </button>` 
+                        : 
+                        `<div class="jet-price" style="color: #00ff88;">OWNED</div>
+                         ${!isEquipped ? 
+                            `<button class="btn" style="margin-top: 10px; padding: 5px 10px; font-size: 12px;" 
+                                     onclick="equipJet('${id}')">
+                                 <i class="fas fa-check"></i> Equip
+                             </button>` 
+                            : 
+                            `<div style="color: #00ff88; margin-top: 10px;"><i class="fas fa-check-circle"></i> Equipped</div>`
+                         }`
+                    }
+                    <div style="font-size: 11px; color: #88aaff; margin-top: 5px;">${jet.description}</div>
+                `;
+                
+                storeItems.appendChild(jetItem);
+            });
+        }
+
+        // Generate level items
+        function generateLevelItems() {
+            const levelsGrid = document.getElementById('levels-grid');
+            levelsGrid.innerHTML = '';
+            
+            for (let i = 1; i <= 30; i++) {
+                const isUnlocked = gameState.unlockedLevels.includes(i);
+                const isCurrent = gameState.currentLevel === i;
+                
+                const levelItem = document.createElement('div');
+                levelItem.className = `level-item ${isUnlocked ? 'unlocked' : 'locked'} ${isCurrent ? 'current' : ''}`;
+                levelItem.onclick = isUnlocked ? () => selectLevel(i) : null;
+                
+                levelItem.innerHTML = `
+                    <div class="level-number">${i}</div>
+                    <div class="level-reward">+${levelRewards[i-1]}</div>
+                    ${isCurrent ? '<div style="color: #ffaa00; font-size: 10px;">CURRENT</div>' : ''}
+                    ${!isUnlocked ? '<div style="color: #ff0000; font-size: 10px;">LOCKED</div>' : ''}
+                `;
+                
+                levelsGrid.appendChild(levelItem);
+            }
+        }
+
+        // Buy jet function
+        function buyJet(jetId) {
+            const jet = jets[jetId];
+            if (gameState.currency >= jet.price && !gameState.ownedJets.includes(jetId)) {
+                gameState.currency -= jet.price;
+                gameState.ownedJets.push(jetId);
+                saveGameState();
+                updateUI();
+                generateStoreItems();
+                
+                // Show success message
+                alert(`Congratulations! You purchased the ${jet.name}!`);
+            }
+        }
+
+        // Equip jet function
+        function equipJet(jetId) {
+            if (gameState.ownedJets.includes(jetId)) {
+                gameState.currentJet = jetId;
+                saveGameState();
+                updateUI();
+                generateStoreItems();
+                
+                // Show equipped message
+                alert(`Equipped ${jets[jetId].name}!`);
+            }
+        }
+
+        // Select level function
+        function selectLevel(level) {
+            if (gameState.unlockedLevels.includes(level)) {
+                gameState.currentLevel = level;
+                saveGameState();
+                updateUI();
+                generateLevelItems();
+                hideModal('levels-screen');
+                showScreen('game');
+            }
+        }
+
+        // Screen navigation
+        function showScreen(screenName) {
+            // Hide all screens
+            document.getElementById('dashboard-screen').style.display = 'none';
+            document.getElementById('game-container').style.display = 'none';
+            
+            // Hide all modals
+            hideAllModals();
+            
+            // Show selected screen
+            if (screenName === 'dashboard') {
+                document.getElementById('dashboard-screen').style.display = 'block';
+                updateUI();
+            } else if (screenName === 'game') {
+                document.getElementById('game-container').style.display = 'block';
+                initGame();
+            }
+            
+            gameState.currentScreen = screenName;
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById('dashboard-screen').style.display = 'none';
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById('dashboard-screen').style.display = 'block';
+        }
+
+        function hideAllModals() {
+            document.getElementById('store-screen').classList.add('hidden');
+            document.getElementById('levels-screen').classList.add('hidden');
+            document.getElementById('settings-screen').classList.add('hidden');
+        }
+
+        // Add credits
+        function addCredits(amount) {
+            gameState.currency += amount;
+            updateUI();
+            saveGameState();
+        }
+
+        // Unlock next level
+        function unlockNextLevel() {
+            const nextLevel = gameState.currentLevel + 1;
+            if (nextLevel <= 30 && !gameState.unlockedLevels.includes(nextLevel)) {
+                gameState.unlockedLevels.push(nextLevel);
+                if (nextLevel > gameState.highestLevel) {
+                    gameState.highestLevel = nextLevel;
+                }
+                saveGameState();
+                generateLevelItems();
+            }
+        }
+
+        // Dashboard button events
+        document.getElementById('play-btn').addEventListener('click', () => {
+            showScreen('game');
+        });
+        
+        document.getElementById('levels-btn').addEventListener('click', () => {
+            showModal('levels-screen');
+        });
+        
+        document.getElementById('store-btn').addEventListener('click', () => {
+            showModal('store-screen');
+        });
+        
+        document.getElementById('settings-btn').addEventListener('click', () => {
+            showModal('settings-screen');
+        });
+        
+        // Close buttons for modals
+        document.getElementById('close-store-btn').addEventListener('click', () => hideModal('store-screen'));
+        document.getElementById('close-levels-btn').addEventListener('click', () => hideModal('levels-screen'));
+        document.getElementById('close-settings-btn').addEventListener('click', () => hideModal('settings-screen'));
+        
+        // Back buttons (inside modals)
+        document.querySelectorAll('#store-screen .back-btn').forEach(btn => {
+            btn.addEventListener('click', () => hideModal('store-screen'));
+        });
+        
+        document.querySelectorAll('#levels-screen .back-btn').forEach(btn => {
+            btn.addEventListener('click', () => hideModal('levels-screen'));
+        });
+        
+        document.querySelectorAll('#settings-screen .back-btn').forEach(btn => {
+            btn.addEventListener('click', () => hideModal('settings-screen'));
+        });
+        
+        // Back button from game start screen
+        document.getElementById('back-to-dashboard-btn').addEventListener('click', () => {
+            showScreen('dashboard');
+        });
+
+        // Settings toggle events
+        document.getElementById('sfx-toggle').addEventListener('click', () => {
+            gameState.settings.sfx = !gameState.settings.sfx;
+            updateSettingsUI();
+        });
+        
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            gameState.settings.music = !gameState.settings.music;
+            updateSettingsUI();
+        });
+        
+        document.getElementById('vibration-toggle').addEventListener('click', () => {
+            gameState.settings.vibration = !gameState.settings.vibration;
+            updateSettingsUI();
+        });
+        
+        document.getElementById('volume-slider').addEventListener('input', (e) => {
+            gameState.settings.volume = e.target.value;
+        });
+        
+        document.getElementById('save-settings-btn').addEventListener('click', () => {
+            saveGameState();
+            alert('Settings saved!');
+            hideModal('settings-screen');
+        });
+        
+        document.getElementById('reset-game-btn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset all game data? This cannot be undone!')) {
+                localStorage.removeItem('fightingJetsGameState');
+                location.reload();
+            }
+        });
+
+        // =================== GAME LOGIC ===================
+        
+        // Game variables
+        let game = {
+            running: false,
+            paused: false,
+            score: 0,
+            level: 1,
+            creditsEarned: 0,
+            enemiesDestroyed: 0,
+            levelEnemiesDestroyed: 0,
+            enemiesToNextLevel: 5,
+            playerHealth: 100,
+            playerMaxHealth: 100,
+            gameTime: 0,
+            lastTime: 0,
+            keys: {},
+            touchMovement: { x: 0, y: 0 },
+            touchActive: false,
+            currentWeapon: 0,
+            weaponCooldown: 0,
+            enemySpawnTimer: 0
+        };
+
+        // Game objects
+        let player = {
+            x: 0,
+            y: 0,
+            width: 40,
+            height: 56,
+            speed: 6,
+            color: '#00a2ff',
+            currentJet: 'basic'
+        };
+
+        let bullets = [];
+        let enemies = [];
+        let explosions = [];
+
+        // Canvas setup
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function setCanvasSize() {
+            const container = document.getElementById('game-container');
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+
+        // Initialize game
+        function initGame() {
+            console.log("Initializing game...");
+            
+            // Reset game state
+            game.running = false;
+            game.paused = false;
+            game.score = 0;
+            game.level = gameState.currentLevel;
+            game.creditsEarned = 0;
+            game.enemiesDestroyed = 0;
+            game.levelEnemiesDestroyed = 0;
+            game.enemiesToNextLevel = levelDefinitions[game.level - 1].enemiesToClear;
+            
+            // Set player stats based on equipped jet
+            const currentJet = jets[gameState.currentJet];
+            game.playerHealth = currentJet.health;
+            game.playerMaxHealth = currentJet.health;
+            player.speed = currentJet.speed;
+            player.color = currentJet.color;
+            player.currentJet = gameState.currentJet;
+            
+            game.gameTime = 0;
+            game.currentWeapon = 0;
+            game.weaponCooldown = 0;
+            game.enemySpawnTimer = 0;
+            
+            // Clear game objects
+            bullets = [];
+            enemies = [];
+            explosions = [];
+            
+            // Set canvas size
+            setCanvasSize();
+            
+            // Position player
+            player.x = canvas.width / 2 - player.width / 2;
+            player.y = canvas.height - player.height - 50;
+            
+            // Update UI
+            document.getElementById('start-level').textContent = game.level;
+            document.getElementById('score-value').textContent = game.score;
+            document.getElementById('level-value').textContent = game.level;
+            document.getElementById('health-fill').style.width = '100%';
+            document.getElementById('game-currency-value').textContent = gameState.currency;
+            document.getElementById('selected-jet-name').textContent = currentJet.name;
+            
+            // Show start screen
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('pause-screen').classList.add('hidden');
+            document.getElementById('game-over-screen').classList.add('hidden');
+            document.getElementById('level-complete-screen').classList.add('hidden');
+            
+            // Draw initial screen
+            drawBackground();
+            drawPlayer();
+            
+            console.log("Game initialized successfully");
+        }
+
+        // Start game
+        function startGame() {
+            console.log("Starting game...");
+            game.running = true;
+            game.paused = false;
+            document.getElementById('start-screen').classList.add('hidden');
+            game.lastTime = Date.now();
+            requestAnimationFrame(gameLoop);
+            console.log("Game started successfully");
+        }
+
+        // Update game UI
+        function updateGameUI() {
+            document.getElementById('score-value').textContent = game.score;
+            document.getElementById('level-value').textContent = game.level;
+            document.getElementById('health-fill').style.width = `${(game.playerHealth / game.playerMaxHealth) * 100}%`;
+            document.getElementById('game-currency-value').textContent = gameState.currency;
+            
+            document.getElementById('pause-level').textContent = game.level;
+            document.getElementById('pause-score').textContent = game.score;
+        }
+
+        // Draw functions
+        function drawBackground() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw stars
+            for (let i = 0; i < 50; i++) {
+                const x = (i * 20) % canvas.width;
+                const y = (i * 10) % canvas.height;
+                const size = 1 + (i % 2);
+                
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + Math.sin(game.gameTime * 0.01 + i) * 0.3})`;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawPlayer() {
+            ctx.save();
+            ctx.translate(player.x + player.width/2, player.y + player.height/2);
+            
+            // Jet body
+            ctx.fillStyle = player.color;
+            ctx.beginPath();
+            ctx.moveTo(0, -player.height/2);
+            ctx.lineTo(-player.width/2, player.height/2);
+            ctx.lineTo(0, player.height/3);
+            ctx.lineTo(player.width/2, player.height/2);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Cockpit
+            ctx.fillStyle = '#00eeff';
+            ctx.beginPath();
+            ctx.arc(0, -player.height/6, 6, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+
+        function drawBullets() {
+            bullets.forEach((bullet, index) => {
+                // Move bullet
+                bullet.y += bullet.speed;
+                
+                // Remove if off screen
+                if (bullet.y < -10 || bullet.y > canvas.height + 10) {
+                    bullets.splice(index, 1);
+                    return;
+                }
+                
+                // Draw bullet
+                ctx.fillStyle = bullet.color || '#ffff00';
+                ctx.fillRect(bullet.x - 2, bullet.y - 4, 4, 8);
+            });
+        }
+
+        function drawEnemies() {
+            enemies.forEach((enemy, index) => {
+                // Move enemy
+                enemy.y += enemy.speed;
+                
+                // Remove if off screen
+                if (enemy.y > canvas.height + 50) {
+                    enemies.splice(index, 1);
+                    return;
+                }
+                
+                // Draw enemy
+                ctx.save();
+                ctx.translate(enemy.x + enemy.width/2, enemy.y + enemy.height/2);
+                
+                ctx.fillStyle = enemy.color;
+                ctx.beginPath();
+                ctx.moveTo(0, enemy.height/2);
+                ctx.lineTo(-enemy.width/2, -enemy.height/2);
+                ctx.lineTo(0, -enemy.height/3);
+                ctx.lineTo(enemy.width/2, -enemy.height/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Enemy cockpit
+                ctx.fillStyle = '#ff5555';
+                ctx.beginPath();
+                ctx.arc(0, enemy.height/6, 5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.restore();
+            });
+        }
+
+        function drawExplosions() {
+            explosions.forEach((explosion, index) => {
+                explosion.life -= 0.05;
+                
+                if (explosion.life <= 0) {
+                    explosions.splice(index, 1);
+                    return;
+                }
+                
+                const radius = explosion.radius * explosion.life;
+                const alpha = explosion.life;
+                
+                const gradient = ctx.createRadialGradient(
+                    explosion.x, explosion.y, 0,
+                    explosion.x, explosion.y, radius
+                );
+                gradient.addColorStop(0, `rgba(255, 255, 100, ${alpha})`);
+                gradient.addColorStop(0.5, `rgba(255, 100, 0, ${alpha * 0.7})`);
+                gradient.addColorStop(1, `rgba(100, 0, 0, ${alpha * 0.3})`);
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(explosion.x, explosion.y, radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // Game logic
+        function updatePlayer() {
+            // Keyboard controls
+            if (game.keys['ArrowLeft'] || game.keys['a'] || game.keys['A'] || game.touchMovement.x < -0.1) {
+                player.x -= player.speed;
+            }
+            if (game.keys['ArrowRight'] || game.keys['d'] || game.keys['D'] || game.touchMovement.x > 0.1) {
+                player.x += player.speed;
+            }
+            if (game.keys['ArrowUp'] || game.keys['w'] || game.keys['W'] || game.touchMovement.y < -0.1) {
+                player.y -= player.speed;
+            }
+            if (game.keys['ArrowDown'] || game.keys['s'] || game.keys['S'] || game.touchMovement.y > 0.1) {
+                player.y += player.speed;
+            }
+            
+            // Keep player on screen
+            player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
+            player.y = Math.max(0, Math.min(canvas.height - player.height, player.y));
+        }
+
+        function updateBullets() {
+            bullets.forEach((bullet, bulletIndex) => {
+                // Check collision with enemies
+                enemies.forEach((enemy, enemyIndex) => {
+                    if (bullet.x > enemy.x && 
+                        bullet.x < enemy.x + enemy.width &&
+                        bullet.y > enemy.y && 
+                        bullet.y < enemy.y + enemy.height) {
+                        
+                        // Create explosion
+                        explosions.push({
+                            x: enemy.x + enemy.width/2,
+                            y: enemy.y + enemy.height/2,
+                            radius: Math.max(enemy.width, enemy.height) * 1.5,
+                            life: 1
+                        });
+                        
+                        // Remove bullet and enemy
+                        bullets.splice(bulletIndex, 1);
+                        enemies.splice(enemyIndex, 1);
+                        
+                        // Update game state
+                        const currentJet = jets[player.currentJet];
+                        const baseScore = 100 * currentJet.damage;
+                        game.score += Math.floor(baseScore);
+                        game.enemiesDestroyed++;
+                        game.levelEnemiesDestroyed++;
+                        gameState.totalEnemiesDestroyed++;
+                        
+                        // Add credits
+                        const creditReward = Math.floor(10 * currentJet.damage) + Math.floor(game.level / 3) * 5;
+                        game.creditsEarned += creditReward;
+                        addCredits(creditReward);
+                        
+                        // Check if level is complete
+                        if (game.levelEnemiesDestroyed >= game.enemiesToNextLevel) {
+                            levelComplete();
+                        }
+                        
+                        updateGameUI();
+                    }
+                });
+            });
+        }
+
+        function spawnEnemy() {
+            const levelDef = levelDefinitions[game.level - 1];
+            const enemyType = levelDef.boss ? 2 : 1;
+            
+            const enemy = {
+                x: Math.random() * (canvas.width - 40),
+                y: -50,
+                width: 30 * enemyType,
+                height: 42 * enemyType,
+                speed: levelDef.enemySpeed + Math.random() * 0.5,
+                color: levelDef.boss ? '#ff3333' : '#ff0000',
+                health: enemyType,
+                maxHealth: enemyType
+            };
+            
+            enemies.push(enemy);
+        }
+
+        function updateEnemies() {
+            enemies.forEach((enemy, enemyIndex) => {
+                // Check collision with player
+                if (player.x < enemy.x + enemy.width &&
+                    player.x + player.width > enemy.x &&
+                    player.y < enemy.y + enemy.height &&
+                    player.y + player.height > enemy.y) {
+                    
+                    // Create explosion
+                    explosions.push({
+                        x: player.x + player.width/2,
+                        y: player.y + player.height/2,
+                        radius: player.width * 1.5,
+                        life: 1
+                    });
+                    
+                    // Damage player based on enemy type
+                    const damage = enemy.maxHealth === 2 ? 40 : 20;
+                    game.playerHealth -= damage;
+                    updateGameUI();
+                    
+                    // Remove enemy
+                    enemies.splice(enemyIndex, 1);
+                    
+                    // Check game over
+                    if (game.playerHealth <= 0) {
+                        gameOver();
+                    }
+                }
+            });
+        }
+
+        function updateWeaponCooldown() {
+            if (game.weaponCooldown > 0) {
+                game.weaponCooldown--;
+            }
+        }
+
+        function shoot() {
+            if (game.weaponCooldown > 0) return;
+            
+            const currentJet = jets[player.currentJet];
+            const bullet = {
+                x: player.x + player.width / 2 - 2,
+                y: player.y,
+                speed: -10 * currentJet.damage,
+                color: player.color
+            };
+            
+            bullets.push(bullet);
+            game.weaponCooldown = Math.max(5, 15 - currentJet.speed); // Faster jets shoot faster
+        }
+
+        function switchWeapon() {
+            game.currentWeapon = (game.currentWeapon + 1) % 3;
+            
+            // Visual feedback
+            const weaponBtn = document.getElementById('touch-weapon-btn');
+            weaponBtn.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                weaponBtn.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function levelComplete() {
+            game.running = false;
+            
+            const reward = levelRewards[game.level - 1] || 100;
+            game.creditsEarned += reward;
+            addCredits(reward);
+            
+            // Update level completion
+            if (game.level >= gameState.highestLevel) {
+                gameState.highestLevel = Math.min(game.level + 1, 30);
+            }
+            
+            // Unlock next level
+            unlockNextLevel();
+            
+            // Update high score
+            if (game.score > gameState.highScore) {
+                gameState.highScore = game.score;
+            }
+            
+            // Update UI
+            document.getElementById('credits-earned').textContent = game.creditsEarned;
+            document.getElementById('level-enemies').textContent = game.levelEnemiesDestroyed;
+            document.getElementById('level-score').textContent = game.score;
+            document.getElementById('total-credits').textContent = gameState.currency;
+            
+            document.getElementById('level-complete-screen').classList.remove('hidden');
+            
+            saveGameState();
+        }
+
+        function gameOver() {
+            game.running = false;
+            
+            // Update high score
+            if (game.score > gameState.highScore) {
+                gameState.highScore = game.score;
+            }
+            
+            // Update UI
+            document.getElementById('final-level').textContent = game.level;
+            document.getElementById('final-score').textContent = game.score;
+            
+            document.getElementById('game-over-screen').classList.remove('hidden');
+            
+            saveGameState();
+        }
+
+        // Game loop
+        function gameLoop() {
+            if (!game.running || game.paused) return;
+            
+            const currentTime = Date.now();
+            const deltaTime = currentTime - game.lastTime;
+            game.lastTime = currentTime;
+            game.gameTime += deltaTime;
+            
+            // Update enemy spawn
+            game.enemySpawnTimer += deltaTime;
+            const spawnRate = levelDefinitions[game.level - 1].spawnRate;
+            if (game.enemySpawnTimer >= spawnRate && enemies.length < 10) {
+                spawnEnemy();
+                game.enemySpawnTimer = 0;
+            }
+            
+            // Update game objects
+            updatePlayer();
+            updateBullets();
+            updateEnemies();
+            updateWeaponCooldown();
+            
+            // Clear canvas
+            drawBackground();
+            
+            // Draw game objects
+            drawExplosions();
+            drawEnemies();
+            drawBullets();
+            drawPlayer();
+            
+            // Continue loop
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Keyboard controls
+            window.addEventListener('keydown', (e) => {
+                game.keys[e.key] = true;
+                
+                if (e.key === ' ' && game.running && !game.paused) {
+                    shoot();
+                    e.preventDefault();
+                }
+                
+                if (e.key === 'w' || e.key === 'W') {
+                    if (game.running && !game.paused) {
+                        switchWeapon();
+                    }
+                }
+                
+                // Pause game with Escape or P key
+                if ((e.key === 'Escape' || e.key === 'p' || e.key === 'P') && game.running) {
+                    togglePause();
+                }
+            });
+            
+            window.addEventListener('keyup', (e) => {
+                game.keys[e.key] = false;
+            });
+            
+            // Touch controls
+            const touchArea = document.getElementById('touch-movement-area');
+            const joystickHandle = document.getElementById('touch-joystick-handle');
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchId = null;
+            
+            touchArea.addEventListener('touchstart', (e) => {
+                if (!game.running || game.paused) return;
+                
+                const touch = e.touches[0];
+                touchId = touch.identifier;
+                const rect = touchArea.getBoundingClientRect();
+                
+                touchStartX = rect.left + 50;
+                touchStartY = rect.top + 50;
+                
+                game.touchActive = true;
+                updateTouchPosition(touch.clientX, touch.clientY);
+                e.preventDefault();
+            });
+            
+            touchArea.addEventListener('touchmove', (e) => {
+                if (!game.running || game.paused || !game.touchActive) return;
+                
+                for (let i = 0; i < e.touches.length; i++) {
+                    const touch = e.touches[i];
+                    if (touch.identifier === touchId) {
+                        updateTouchPosition(touch.clientX, touch.clientY);
+                        e.preventDefault();
+                        break;
+                    }
+                }
+            });
+            
+            touchArea.addEventListener('touchend', (e) => {
+                if (!game.touchActive) return;
+                
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    if (e.changedTouches[i].identifier === touchId) {
+                        game.touchActive = false;
+                        game.touchMovement = { x: 0, y: 0 };
+                        joystickHandle.style.transform = 'translate(0px, 0px)';
+                        e.preventDefault();
+                        break;
+                    }
+                }
+            });
+            
+            function updateTouchPosition(clientX, clientY) {
+                const dx = clientX - touchStartX;
+                const dy = clientY - touchStartY;
+                
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDistance = 50;
+                const clampedDistance = Math.min(distance, maxDistance);
+                
+                if (distance > 0) {
+                    const angle = Math.atan2(dy, dx);
+                    const moveX = Math.cos(angle) * clampedDistance;
+                    const moveY = Math.sin(angle) * clampedDistance;
+                    
+                    game.touchMovement.x = moveX / maxDistance;
+                    game.touchMovement.y = moveY / maxDistance;
+                    
+                    joystickHandle.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                }
+            }
+            
+            // Shoot button
+            document.getElementById('touch-shoot-btn').addEventListener('click', () => {
+                if (game.running && !game.paused) {
+                    shoot();
+                }
+            });
+            
+            document.getElementById('touch-shoot-btn').addEventListener('touchstart', (e) => {
+                if (game.running && !game.paused) {
+                    shoot();
+                    e.preventDefault();
+                }
+            });
+            
+            // Weapon switch button
+            document.getElementById('touch-weapon-btn').addEventListener('click', () => {
+                if (game.running && !game.paused) {
+                    switchWeapon();
+                }
+            });
+            
+            document.getElementById('touch-weapon-btn').addEventListener('touchstart', (e) => {
+                if (game.running && !game.paused) {
+                    switchWeapon();
+                    e.preventDefault();
+                }
+            });
+            
+            // Game control buttons
+            document.getElementById('start-game-btn').addEventListener('click', startGame);
+            
+            document.getElementById('resume-btn').addEventListener('click', () => {
+                game.paused = false;
+                document.getElementById('pause-screen').classList.add('hidden');
+                game.lastTime = Date.now();
+                requestAnimationFrame(gameLoop);
+            });
+            
+            document.getElementById('quit-btn').addEventListener('click', () => {
+                showScreen('dashboard');
+            });
+            
+            document.getElementById('retry-btn').addEventListener('click', () => {
+                initGame();
+                startGame();
+            });
+            
+            document.getElementById('dashboard-btn').addEventListener('click', () => {
+                showScreen('dashboard');
+            });
+            
+            document.getElementById('next-level-btn').addEventListener('click', () => {
+                gameState.currentLevel = Math.min(game.level + 1, 30);
+                saveGameState();
+                initGame();
+                startGame();
+            });
+            
+            document.getElementById('complete-dashboard-btn').addEventListener('click', () => {
+                showScreen('dashboard');
+            });
+            
+            // Pause on window blur
+            window.addEventListener('blur', () => {
+                if (game.running && !game.paused) {
+                    togglePause();
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                if (gameState.currentScreen === 'game') {
+                    setCanvasSize();
+                }
+            });
+        }
+        
+        function togglePause() {
+            if (!game.running) return;
+            
+            game.paused = !game.paused;
+            
+            if (game.paused) {
+                document.getElementById('pause-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('pause-screen').classList.add('hidden');
+                game.lastTime = Date.now();
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGameState();
+            setupEventListeners();
+            
+            // Show dashboard initially
+            showScreen('dashboard');
+            
+            // For testing: Add some initial credits
+            if (gameState.currency < 100) {
+                gameState.currency = 1000;
+                saveGameState();
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>
